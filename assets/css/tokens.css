@@ -1,0 +1,27 @@
+:root {
+  --black: #000000;
+  --yellow: #FFD500;
+  --white: #FFFFFF;
+  --white-60: rgba(255,255,255,.60);
+  --white-20: rgba(255,255,255,.20);
+  --white-08: rgba(255,255,255,.08);
+  --font-title: "HelveticaNeue-CondensedBold", "Helvetica Neue Condensed Bold", "Arial Narrow", "Nimbus Sans Narrow", sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "Pretendard", sans-serif;
+  --font-korean: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --fs-hero: clamp(3.5rem, 13.5vw, 20rem);
+  --fs-h1: clamp(2.5rem, 7.5vw, 8rem);
+  --fs-label-xl: clamp(1.75rem, 3.2vw, 3.5rem);
+  --fs-quote: clamp(1.75rem, 3.4vw, 3.5rem);
+  --fs-stat: clamp(2rem, 3.8vw, 4rem);
+  --fs-year: clamp(.875rem, 1.25vw, 1.125rem);
+  --fs-body: clamp(.9375rem, 1vw, 1.0625rem);
+  --fs-caption: .75rem;
+  --fs-label: .75rem;
+  --dur-in: .2s;
+  --dur-out: .3s;
+  --blur: 8px;
+  --edge-zone: 15%;
+  --margin: 48px;
+  --gutter: 24px;
+  --max-w: 1600px;
+}
