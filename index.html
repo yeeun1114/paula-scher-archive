@@ -155,7 +155,7 @@ html.dvopen #mcur,#mcur.hide{opacity:0!important}
 html.dvopen,html.dvopen body{overflow:hidden}
 #dv .dv-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:var(--bg);overscroll-behavior:contain}
 #dv .dv-scroll::-webkit-scrollbar{display:none}
-.dv-page{position:relative;width:100%;overflow:hidden}
+.dv-page{position:relative;width:100%;overflow:hidden;overflow:clip}
 .dv-hdr{position:fixed;left:0;top:0;width:100%;height:calc(78 * var(--v));background:var(--bg);z-index:6}
 .dv-prog{position:absolute;left:0;bottom:0;width:100%;height:calc(3 * var(--v));background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
 #dv .dt{position:absolute;margin:0;white-space:pre;color:#fff;font-weight:400}
@@ -277,6 +277,49 @@ html.dvdone body>*:not(#dv):not(script):not(style){visibility:hidden}
 .dv-cover.drag,.d-card.drag{cursor:grabbing}
 .d-card.drag{transition:opacity .6s}
 
+/* project (split) detail */
+.dv-proj .d-hero,.dv-proj .d-story,.dv-proj .d-gal{display:none}
+.d-split{display:none;position:relative;background:var(--bg)}
+.dv-proj .d-split{display:flex;align-items:flex-start;padding:0 0 calc(150 * var(--v))}
+.ds-l{position:sticky;top:0;flex:none;width:calc(660 * var(--v));height:100vh;min-height:600px;padding:calc(112 * var(--v)) calc(40 * var(--v)) calc(48 * var(--v)) calc(56 * var(--v));box-sizing:border-box;display:flex;flex-direction:column;z-index:2}
+.ds-tags{display:flex;gap:calc(44 * var(--v))}
+.ds-tags .dt,#dv .ds-tags .dt{position:static;font-size:calc(15.5 * var(--v));letter-spacing:-.02em;line-height:calc(16 * var(--v))}
+.ds-tags .dt.y{color:var(--yellow)}
+#dv .ds-home{position:static;display:inline-block;margin-top:calc(22 * var(--v));font-size:calc(15.5 * var(--v));letter-spacing:-.02em;color:#fff;text-decoration:none}
+.ds-t{margin:calc(34 * var(--v)) 0 0;font-weight:700;color:#fff;letter-spacing:-.03em;line-height:.84;text-transform:uppercase;overflow-wrap:anywhere}
+.ds-t span{display:block;overflow:hidden;padding-bottom:.04em}
+.ds-t span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.ds-t.in span i{transform:none}
+.ds-t span:nth-child(2) i{transition-delay:.1s}.ds-t span:nth-child(3) i{transition-delay:.2s}
+.ds-meta{margin-top:auto}
+.ds-meta .m{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.9);padding:calc(13 * var(--v)) 0 calc(12 * var(--v))}
+.ds-meta .k{font-size:calc(15.5 * var(--v));letter-spacing:-.02em;color:#fff}
+.ds-meta .v{font-size:calc(30 * var(--v));letter-spacing:-.03em;color:#fff;line-height:calc(32 * var(--v))}
+.ds-meta .m:first-child .v{color:var(--yellow)}
+.ds-p{margin:calc(26 * var(--v)) 0 0;font-size:calc(19.5 * var(--v));line-height:calc(26 * var(--v));letter-spacing:-.02em;color:#fff;max-width:calc(540 * var(--v))}
+.ds-cnt{margin-top:calc(28 * var(--v));display:flex;align-items:center;gap:calc(18 * var(--v));font-size:calc(19.5 * var(--v));letter-spacing:-.02em;color:var(--yellow)}
+.ds-cnt .bar{flex:1;height:calc(2 * var(--v));min-height:1px;background:rgba(255,255,255,.25);position:relative}
+.ds-cnt .bar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
+.ds-r{flex:none;width:calc(1127 * var(--v));margin-left:calc(60 * var(--v));margin-top:calc(112 * var(--v));display:flex;flex-direction:column;gap:calc(70 * var(--v))}
+.dsf{margin:0;cursor:pointer}
+.dsf .im{position:relative;overflow:hidden;width:100%;background:#262626}
+.dsf .im img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;display:block;will-change:transform}
+.dsf:not(.first) .im{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
+.dsf:not(.first).in .im{clip-path:inset(0)}
+.dsf figcaption{display:flex;justify-content:space-between;padding-top:calc(14 * var(--v));font-size:calc(17 * var(--v));letter-spacing:-.02em;line-height:calc(20 * var(--v));color:#fff}
+.dsf.rv{transform:none}
+.dsf.first.rv{opacity:1}
+.ds-r .dsf{align-self:flex-end}
+
+.dst{align-self:flex-end;width:calc(1127 * var(--v));display:flex;gap:calc(56 * var(--v));border-top:1px solid #fff;padding-top:calc(22 * var(--v));margin:calc(10 * var(--v)) 0 calc(20 * var(--v))}
+.dst .dh{flex:none;width:calc(340 * var(--v))}
+.dst .no{display:block;font-size:calc(19.5 * var(--v));letter-spacing:-.02em;color:var(--yellow);margin-bottom:calc(14 * var(--v))}
+.dst h2{margin:0;font-size:calc(78 * var(--v));line-height:.9;letter-spacing:-.03em;color:#fff;text-transform:uppercase}
+.dst .db{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(20 * var(--v))}
+.dst p{margin:0;font-size:calc(19.5 * var(--v));line-height:calc(26 * var(--v));letter-spacing:-.02em;color:#fff}
+.dst p.lead{font-size:calc(24 * var(--v));line-height:calc(31 * var(--v))}
+.dst b{font-size:calc(21 * var(--v));letter-spacing:-.02em;color:#fff;font-weight:700}
+
 #dHdrL{left:calc(30.00 * var(--v));top:calc(27.90 * var(--v));font-size:calc(28.900 * var(--v));letter-spacing:-0.0511em;line-height:calc(29.00 * var(--v))}
 #dHdrR{left:calc(1804.00 * var(--v));top:calc(25.87 * var(--v));font-size:calc(28.800 * var(--v));letter-spacing:-0.0579em;line-height:calc(29.00 * var(--v))}</style><script>(function(){try{var c=document.createElement("canvas").getContext("2d"),f='"HelveticaNeue-CondensedBold","Helvetica Neue Condensed Bold"';c.font="700 72px "+f+",monospace";var a=c.measureText("Hamburgefonstiv").width;c.font="700 72px monospace";if(a!==c.measureText("Hamburgefonstiv").width)document.documentElement.classList.add("hn");}catch(e){}})();(function(){var r=document.documentElement;r.style.setProperty("--u",(r.clientWidth/1920)+"px");r.style.setProperty("--v",(r.clientWidth/1903)+"px");if(/[?&]static/.test(location.search))r.classList.add("static");})()</script></head><body>
 <header class="hdr"><span class="t reg" id="hdrL">The Archive of PAULA SCHER</span><span class="t reg" id="hdrR">2026</span></header>
@@ -313,13 +356,13 @@ Center</a></span><span class="t reg" id="col3"><a class="lk" href="projects/new-
 <div class="proj-sticky">
 <div class="rule" style="top:0"></div><div class="rule" style="top:calc(633 * var(--u))"></div><div class="dot" id="dot"></div>
 <div class="track">
-<div class="cimg" style="left:calc(146 * var(--u));top:calc(51 * var(--u));width:calc(698 * var(--u));height:calc(393 * var(--u))"><img src="assets/projects/works-in-space.png" alt="Works in Space"></div>
+<div class="cimg" data-slug="works-in-space" data-cur="OPEN" style="left:calc(146 * var(--u));top:calc(51 * var(--u));width:calc(698 * var(--u));height:calc(393 * var(--u))"><img src="assets/projects/works-in-space.png" alt="Works in Space"></div>
 <span class="t bold" id="c1t">Works in Space</span><span class="t reg" id="c1d">An exhibition exploring Paula Scher’s graphic design in physical space.</span>
-<div class="cimg" style="left:calc(894 * var(--u));top:calc(51 * var(--u));width:calc(504 * var(--u));height:calc(284 * var(--u))"><img src="assets/projects/paris.jpg" alt="Paris"></div>
-<span class="t bold" id="c2t">PARIS (2007)</span><span class="t reg" id="c2d">It is a visual map densely filled with bold, colorful lettering
+<div class="cimg" data-slug="maps" data-cur="OPEN" style="left:calc(894 * var(--u));top:calc(51 * var(--u));width:calc(504 * var(--u));height:calc(284 * var(--u))"><img src="assets/projects/paris.jpg" alt="Maps"></div>
+<span class="t bold" id="c2t">MAPS (2007)</span><span class="t reg" id="c2d">It is a visual map densely filled with bold, colorful lettering
 and symbols representing place names, station names,
 and transit line details in Paris.</span>
-<div class="cimg" style="left:calc(1448 * var(--u));top:calc(51 * var(--u));width:calc(533 * var(--u));height:calc(335 * var(--u))"><img src="assets/projects/you-me.webp" alt="You Me"></div>
+<div class="cimg" data-slug="you-me" data-cur="OPEN" style="left:calc(1448 * var(--u));top:calc(51 * var(--u));width:calc(533 * var(--u));height:calc(335 * var(--u))"><img src="assets/projects/you-me.webp" alt="You Me"></div>
 <span class="t bold" id="c3t">You Me (2021)</span><span class="t reg" id="c3d">This artwork expresses the boundaries, topology, and semiotic
 tension in human relationships through concentrically radiating
 lines and &#x27;YOU&#x27; and &#x27;ME&#x27; typography</span>
@@ -359,6 +402,7 @@ poster designed by graphic designer Paula <b class="bd">for the</b>
    <div class="d-stack" id="dStack"><figure class="dv-cover" id="dvcover" data-cur="LOOK"><div class="dv-tilt" id="dvtilt"><img id="dvcoverimg" alt="" draggable="false"><i class="glare"></i></div></figure></div>
    <div class="d-meta" id="dMeta"></div>
   </section>
+  <section class="d-split" id="dSplit"></section>
   <section class="d-story" id="dStory"></section>
   <section class="d-gal" id="dGal"></section>
   <section class="d-more" id="dMore"></section>
@@ -1112,6 +1156,16 @@ layout();
   var BOSTON_P1='The project began with a request from Tom Scholz, the band’s guitarist and leader, who wanted a guitar to appear on the album cover. Rather than simply placing a guitar in the design, Scher wanted to reinterpret the instrument in a more imaginative way. Early concepts included food-related imagery inspired by the city of Boston, such as Boston cream pie and baked beans. Eventually, she came up with the idea of combining a guitar with a spaceship. Interestingly, Scher herself did not expect the design to become so iconic.';
   var BOSTON_P2='Scher developed the overall concept and visual composition, while illustrator Roger Huyssen created the detailed spacecraft and outer-space illustrations. Gerard Huerta contributed the lettering for the band’s name. The final artwork was the result of collaboration between a designer, an illustrator, and a lettering artist.If did not expect the design to become so iconic.';
   var EXTRA={
+    'you-me':{title:'YOU ME',year:'2021',lead:'This artwork expresses the boundaries, topology, and semiotic tension in human relationships through concentrically radiating lines and \u2018YOU\u2019 and \u2018ME\u2019 typography.',ar:1920/1206,cover:'assets/projects/you-me.webp',tags:['YOU ME','ARTWORK','DESIGN'],
+      meta:[['(YEAR)','2021'],['(FORMAT)','ARTWORK'],['(DESIGN)','PAULA SCHER']],
+      gal:[{src:'assets/you-me/flat.jpg',ar:721/425,cap:'YOU ME'},{src:'assets/you-me/spread.jpg',ar:1,cap:'YOU ME, BOOK SPREAD'},{src:'assets/you-me/books.jpg',ar:1,cap:'BOOK SPREADS'},{src:'assets/you-me/25-years-cover.jpg',ar:387/516,cap:'25 YEARS AT THE PUBLIC: A LOVE STORY'},{src:'assets/you-me/25-years-covers.jpg',ar:640/427,cap:'25 YEARS AT THE PUBLIC, BACK AND FRONT COVER'}]},
+    'works-in-space':{title:'WORKS IN SPACE',lead:'An exhibition exploring Paula Scher\u2019s graphic design in physical space.',ar:2146/1068,cover:'assets/projects/works-in-space.png',tags:['WORKS IN SPACE','EXHIBITION','DESIGN'],
+      meta:[['(FORMAT)','EXHIBITION'],['(DESIGN)','PAULA SCHER']],
+      gal:[{src:'assets/works-in-space/queens-08.jpg',ar:1404/1872,cap:'QUEENS METROPOLITAN CAMPUS'},{src:'assets/works-in-space/queens-03.jpg',ar:1404/1872,cap:'QUEENS METROPOLITAN CAMPUS'},{src:'assets/works-in-space/philadelphia-02.jpg',ar:1404/937,cap:'PHILADELPHIA EXPLAINED'},{src:'assets/works-in-space/philadelphia-07.jpg',ar:1404/937,cap:'PHILADELPHIA EXPLAINED'}]},
+    maps:{title:'MAPS',lead:'Every map is distorted and is not literal fact.',ar:400/436,cover:'assets/maps/cover.jpg',galTitle:'MAPS',tags:['MAPS','MAP','DESIGN'],
+      meta:[['(YEAR)','2007','odo'],['(FORMAT)','MAP'],['(DESIGN)','PAULA SCHER']],
+      blocks:[{"n": "(1)", "h": "ALL MAPS LIE", "p": "Paula Scher traces the origin of this series to her father. A photogrammetry engineer at the U.S. Geological Survey (USGS), he invented a device (Stereo Templates) in the 1950s to correct the lens distortion of aerial photographs, and taught her that “every map is distorted and is not literal fact.”", "it": [["The Esso road map.", "A well-known anecdote: on a childhood family trip, her father complained about a road map he had picked up at a gas station. Although they were not highways, only the roads with Esso stations were drawn thick and bright yellow, deliberately distorted so that drivers would take those routes."], ["Information overload and subjective memory.", "She did not make maps for giving accurate directions. On the canvas she subjectively rearranged the scale of her remembered impressions, events she encountered through news and media, and the information overload of modern society: population, temperature, zip codes, home prices, flight routes."]]}, {"n": "(2)", "h": "HOW THEY ARE MADE", "it": [["Deliberately slow, inefficient handwork.", "Even in an age when type can be easily edited and placed on a computer, she paints the letters by hand with a brush, over several months, on large canvases up to 3.6 m (12 ft) in width and height. Because there is no “Undo” as in digital work, every formal decision is made with care, and the process serves as a kind of design R&D that inspires her commercial work."], ["Typography as terrain.", "Place names, road names and statistics take the place of lines and planes. Contrasts in letter size, weight and color form mountain ranges, coastlines and the density of cities. From a distance the outline of a familiar continent or city appears; up close, a whirl of countless texts is revealed."], ["Intentional errors and humor.", "When a word is misspelled or a place name lands in the wrong spot, she does not correct it much and leaves it. Inspired by a mistake on a 1989 almanac cover map, where she left out the state of Utah and drew it into a corner with an arrow, she makes the tension between accuracy and inaccuracy (“close enough”) part of the work’s charm."]]}, {"n": "(3)", "h": "MAJOR WORKS", "it": [["World and continent maps.", "The series opens with The World (1998), followed by Africa (2003), China (2006), India (2007) and International Air Routes (2008), which renders the world’s flight routes as tangled text."], ["City and infrastructure maps.", "NYC Transit (2007/2008), which overlays New York’s complex subway lines and place names, and Manhattan at Night (2007), which depicts night-time Manhattan in dark tones, were very popular and were also produced as limited-edition silkscreen prints."], ["Current affairs and data visualization.", "Florida 2000, with county-by-county results of the 2000 U.S. presidential election in Florida; Tsunami (2006), on the terrain and impact after the 2004 Indian Ocean tsunami; and the USA series, which overlays U.S. zip codes, median home prices, temperatures and more."], ["Expansion into spatial installation.", "She has gone beyond the canvas to cover entire architectural spaces with maps: the atrium mural at the Queens Metropolitan Campus in New York, and Philadelphia Explained (2015), an installation wrapping the walls and floor of an exhibition space at the Tyler School of Art in a map of Philadelphia."]]}, {"n": "(4)", "h": "THE BOOK", "p": "Paula Scher: MAPS (2011)", "it": [["", "A large-format art book published in 2011 by Princeton Architectural Press, with 39 paintings, drawings, prints and installations produced since the 1990s."], ["", "Alongside the full views, it includes detail shots that enlarge the hand-painted brushwork and tiny text to actual size."], ["", "The foreword is by the noted writer Simon Winchester, on map culture in the age of GPS, and the book includes Scher’s own essay “All Maps Lie.” When unfolded, the dust jacket is designed to serve as a large map poster (World Trade, 2010)."]]}],
+      gal:[{src:'assets/maps/author.jpg',ar:587/382,cap:'(001) PAULA SCHER'},{src:'assets/maps/africa.jpg',ar:723/486,cap:'(002) AFRICA'},{src:'assets/maps/spread.jpg',ar:1141/486,cap:'(003) MAPS, THE BOOK'}]},
     boston:{title:'BOSTON',cover:'assets/boston/cover.jpg',tags:['BOSTON','ALBUM COVER','DESIGN'],
       meta:[['(YEAR)','1976','odo'],['(FORMAT)','ALBUM COVER'],['(CONCEPT)','PAULA SCHER'],['(ILLUSTRATION)','ROGER HUYSSEN'],['(LETTERING)','GERARD HUERTA']],
       blocks:[{n:'(1)',h:'THE IDEA',p:BOSTON_P1},{n:'(2)',h:'THE TEAM',p:BOSTON_P2,left:true}],
@@ -1161,13 +1215,56 @@ layout();
     base.blocks=x.blocks||null;base.credits=x.credits||null;base.gal=x.gal||null;
     base.label=t;base.cover=x.cover||base.src;base.heroCards=x.heroCards||null;base.galTitle=x.galTitle||base.title.split(' ')[0];POSTERS.push(base);
   });
+  [].slice.call(document.querySelectorAll('.cimg[data-slug]')).forEach(function(f){
+    var img=f.querySelector('img'),slug=f.dataset.slug,x=EXTRA[slug]||{},t=x.title||slug.toUpperCase();
+    POSTERS.push({slug:slug,i:-1,src:img.getAttribute('src'),ar:x.ar||1.775,title:t,year:x.year||'',alt:img.alt,
+      tags:x.tags||[t],meta:x.meta,lead:x.lead||'',blocks:x.blocks||null,credits:x.credits||null,gal:null,proj:true,imgs:[{src:x.cover||img.getAttribute('src'),ar:x.ar||1.775,cap:'('+'001'+') '+t}].concat((x.gal||[]).map(function(g,k){return {src:g.src,ar:g.ar,cap:'('+('00'+(k+2)).slice(-3)+') '+g.cap.replace(/^\(\d+\)\s*/,'')};})),label:t,cover:x.cover||img.getAttribute('src'),heroCards:x.heroCards||null,galTitle:x.galTitle||t});
+    f.style.cursor='pointer';
+    f.addEventListener('click',function(){if(window.__dv)window.__dv.open(f);});
+  });
   function byslug(s){for(var i=0;i<POSTERS.length;i++)if(POSTERS[i].slug===s)return POSTERS[i];}
 
   /* ---------- render ---------- */
   var cur=null,state={};
   function words(txt){return txt.split(' ').map(function(w){return '<span class="wd">'+esc(w)+'</span>';}).join(' ');}
+  function txt(b){if(!b)return '';
+    return '<div class="dst rv"><div class="dh"><span class="no cond">'+esc(b.n)+'</span><h2 class="cond">'+esc(b.h)+'</h2></div><div class="db">'
+      +(b.p?'<p class="lead reg">'+esc(b.p)+'</p>':'')
+      +(b.it||[]).map(function(i){return '<p class="reg">'+(i[0]?'<b class="cond">'+esc(i[0])+'</b> ':'')+esc(i[1])+'</p>';}).join('')+'</div></div>';}
+  function renderSplit(P){
+    var sp=$('dSplit');
+    var big=P.title.split(' '),mx=Math.max.apply(null,big.map(function(w){return w.length;})),fs=Math.min(230,Math.floor(520/(mx*.62)));
+    var tags='<div class="ds-tags">'+P.tags.map(function(t,k){return '<div class="dt reg'+(k===0?' y':'')+'">'+esc(t)+'</div>';}).join('')+'</div>';
+    var meta='<div class="ds-meta">'+P.meta.map(function(m){return '<div class="m"><span class="k reg">'+esc(m[0])+'</span><span class="v cond">'+esc(m[1])+'</span></div>';}).join('')+'</div>';
+    var para=P.lead?'<p class="ds-p reg">'+esc(P.lead)+'</p>':'';
+    var left='<div class="ds-l">'+tags+'<a class="dt reg ds-home" id="dHome2" href="#" data-cur="BACK">&lt; HOME</a>'
+      +'<h1 class="ds-t cond" id="dsT" style="font-size:'+fs+'v" aria-label="'+esc(P.title)+'">'+big.map(function(w){return '<span><i>'+esc(w)+'</i></span>';}).join('')+'</h1>'
+      +meta+para+'<div class="ds-cnt reg"><span id="dsN">(001)</span><span class="bar"><i id="dsBar"></i></span><span>('+('00'+P.imgs.length).slice(-3)+')</span></div></div>';
+    var right='<div class="ds-r">'+P.imgs.map(function(g,k){
+      return '<figure class="dsf rv'+(k===0?' first':'')+'" id="'+(k===0?'dsF0':'')+'" style="width:'+Math.round(Math.min(1127,1000*g.ar))+'v" data-cur="LOOK"><div class="im" style="aspect-ratio:'+g.ar+'"><img src="'+g.src+'" alt="'+esc(g.cap)+'" draggable="false"></div><figcaption class="reg"><span>'+esc(g.cap)+'</span><span>'+('00'+(k+1)).slice(-3)+' / '+('00'+P.imgs.length).slice(-3)+'</span></figcaption></figure>'+txt(P.blocks&&P.blocks[k]);}).join('')+'</div>';
+    sp.innerHTML=left+right;fixV(sp);
+    $('dHome2').addEventListener('click',function(e){e.preventDefault();if(history.state&&history.state.dv)history.back();else close();});
+    [].slice.call(sp.querySelectorAll('.dsf')).forEach(function(f,k){f.addEventListener('click',function(){var i=f.querySelector('img'),l=$('dvlb');l.firstElementChild.src=i.src;l.classList.add('on');});});
+  }
+  function splitFrame(){
+    if(!cur||!cur.proj)return;var sp=$('dSplit'),h=dvs.clientHeight,best=0,bd=1e9;
+    var fs=[].slice.call(sp.querySelectorAll('.dsf'));
+    fs.forEach(function(f,k){var r=f.getBoundingClientRect(),c=r.top+r.height/2-h/2,im=f.querySelector('img');
+      im.style.transform='translate3d(0,'+(-c*.06)+'px,0)';
+      if(Math.abs(c)<bd){bd=Math.abs(c);best=k;}});
+    var n=$('dsN');if(n)n.textContent='('+('00'+(best+1)).slice(-3)+')';
+    var s=sp.getBoundingClientRect(),tot=s.height-h,pr=tot>0?Math.max(0,Math.min(1,-s.top/tot)):0,b=$('dsBar');if(b)b.style.transform='scaleX('+pr+')';
+    var t=$('dsT');if(t&&!t.classList.contains('in')&&dv.classList.contains('ready'))t.classList.add('in');
+  }
   function render(P){
-    cur=P;var h=[];
+    cur=P;var h=[];dv.classList.toggle('dv-proj',!!P.proj);
+    if(P.proj){renderSplit(P);$('dStory').style.display='none';$('dGal').style.display='none';state.gal=null;state.cards=[];
+      var ci0=$('dvcoverimg');ci0.src=P.cover;ci0.alt=P.alt;
+      var others0=POSTERS.filter(function(o){return o.slug!==P.slug&&o.i>=0;});
+      var mh0='<div class="ml reg">(MORE FROM THE ARCHIVE)</div>'+others0.map(function(o,k){return '<a class="row'+(k===others0.length-1?' last':'')+'" style="top:calc('+(100+k*92)+' * var(--v))" href="#'+o.slug+'" data-i="'+o.i+'" data-src="'+o.src+'" data-cur="OPEN"><span class="rn">('+('0'+(k+1)).slice(-2)+')</span><span class="rt">'+esc(o.label)+'</span><span class="ry">'+esc(o.year)+'</span></a>';}).join('');
+      var mo0=$('dMore');mo0.innerHTML=mh0;mo0.style.height='calc('+(100+others0.length*92+90)+' * var(--v))';fixV(mo0);
+      bindDynamic();fitBig();dvs.scrollTop=0;return;}
+    $('dSplit').innerHTML='';
     // tags
     $('dTags').innerHTML=P.tags.map(function(t,k){return '<div class="dt reg ul'+(k===0?' y':'')+'">'+esc(t)+'</div>';}).join('');
     // big title
@@ -1215,7 +1312,7 @@ layout();
     gs.innerHTML=gh;gs.style.display=gh?'':'none';
     state.gal=P.gal?{slides:[].slice.call(gs.querySelectorAll('.gs')),pos:0,tgt:0,vel:0,run:false,drag:false}:null;
     // more rows
-    var others=POSTERS.filter(function(o){return o.slug!==P.slug;});
+    var others=POSTERS.filter(function(o){return o.slug!==P.slug&&o.i>=0;});
     var mh='<div class="ml reg">(MORE FROM THE ARCHIVE)</div>'+others.map(function(o,k){
       return '<a class="row'+(k===others.length-1?' last':'')+'" style="top:calc('+(100+k*92)+' * var(--v))" href="#'+o.slug+'" data-i="'+o.i+'" data-src="'+o.src+'" data-cur="OPEN"><span class="rn">('+('0'+(k+1)).slice(-2)+')</span><span class="rt">'+esc(o.label)+'</span><span class="ry">'+esc(o.year)+'</span></a>';}).join('');
     var mo=$('dMore');mo.innerHTML=mh;mo.style.height='calc('+(100+others.length*92+90)+' * var(--v))';
@@ -1261,7 +1358,7 @@ layout();
     });
     galScrub(h);
   }
-  function onScroll(){if(!tick)tick=requestAnimationFrame(function(){tick=null;scrub();checkIn();});}
+  function onScroll(){if(!tick)tick=requestAnimationFrame(function(){tick=null;scrub();checkIn();splitFrame();});}
   dvs.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){setV();onScroll();fitBig();});
 
   /* ---------- smooth wheel ---------- */
@@ -1362,7 +1459,7 @@ layout();
       r.addEventListener('pointermove',function(e){pk.tx=e.clientX;pk.ty=e.clientY;});
       r.addEventListener('pointerleave',function(){pk.on=false;peek.classList.remove('on');});
       r.addEventListener('click',function(e){e.preventDefault();pk.on=false;peek.classList.remove('on');
-        var i=+r.dataset.i;close(true,function(){if(window.__psCarousel)window.__psCarousel.focus(i);});});
+        var i=+r.dataset.i;close(true,function(){if(i>=0&&window.__psCarousel)window.__psCarousel.focus(i);});});
     });
   }
 
@@ -1490,13 +1587,13 @@ layout();
   function mkFly(src,r){var f=document.createElement('img');f.src=src;f.alt='';f.draggable=false;
     f.style.cssText='position:fixed;z-index:700;object-fit:cover;pointer-events:none;margin:0;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
     document.body.appendChild(f);return f;}
-  function ready(){dv.classList.add('ready');onScroll();requestAnimationFrame(function(){requestAnimationFrame(function(){scrub();checkIn();});});}
+  function ready(){dv.classList.add('ready');onScroll();requestAnimationFrame(function(){requestAnimationFrame(function(){scrub();checkIn();splitFrame();});});}
   function prepare(P){
     render(P);setV();dv.classList.add('open');root.classList.add('dvopen');
-    fitTitle();
+    if(!P.proj)fitTitle();
   }
   function openNow(P){prepare(P);isOpen=true;dv.classList.add('ready');dv.style.clipPath='none';root.classList.add('dvdone');dv.setAttribute('aria-hidden','false');
-    reveals().forEach(function(t){if(STAT)t.classList.add('in');});onScroll();setTimeout(function(){scrub();checkIn();},50);}
+    reveals().forEach(function(t){if(STAT)t.classList.add('in');});onScroll();setTimeout(function(){scrub();checkIn();splitFrame();},50);}
   function open(item,instant){
     if(isOpen||busy)return;var P=byslug(item&&item.dataset?item.dataset.slug:item);if(!P)return;
     busy=true;if(!instant)history.pushState({dv:1},'','#'+P.slug);
@@ -1504,7 +1601,7 @@ layout();
     openItem=item;var img=item.querySelector('img'),r=item.getBoundingClientRect();
     fly=mkFly(img.currentSrc||img.src,r);item.classList.add('gone');
     prepare(P);dv.classList.add('pre');dvs.scrollTop=0;dv.__sync&&dv.__sync();
-    var tr=cov.getBoundingClientRect();
+    var tr=(cur&&cur.proj?$('dsF0'):cov).getBoundingClientRect();
     var cu=dv.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:620,easing:EASE,fill:'forwards'});
     var fa=fly.animate([rectCSS(r),rectCSS(tr)],{duration:760,easing:EASE,fill:'forwards'});
     setTimeout(function(){isOpen=true;ready();dv.setAttribute('aria-hidden','false');},330);
@@ -1521,7 +1618,7 @@ layout();
       if(location.hash&&byslug(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
       if(after)after();}
     if(STAT||reduce){done();return;}
-    if(!fast&&item&&top<4){var tr=cov.getBoundingClientRect(),r=item.getBoundingClientRect();
+    if(!fast&&item&&top<4){var tr=(cur&&cur.proj?$('dsF0'):cov).getBoundingClientRect(),r=item.getBoundingClientRect();
       fly=mkFly($('dvcoverimg').src,tr);dv.classList.add('pre');fly.animate([rectCSS(tr),rectCSS(r)],{duration:760,easing:EASE,fill:'forwards'});}
     var cu=dv.animate([{clipPath:'inset(0 0 0% 0)'},{clipPath:'inset(100% 0 0% 0)'}],{duration:fast?600:700,easing:EASE,fill:'forwards'});
     cu.onfinish=function(){dv.classList.remove('pre');done();cu.cancel();};
